@@ -1,0 +1,12 @@
+package com.qanycom.networkchaos;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class NetworkChaosApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(NetworkChaosApplication.class, args);
+    }
+}

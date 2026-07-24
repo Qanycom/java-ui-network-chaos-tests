@@ -1,0 +1,29 @@
+package com.qanycom.networkchaos.api;
+
+import com.qanycom.networkchaos.service.PaymentGatewayClient;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/checkout")
+public class CheckoutController {
+
+    private final PaymentGatewayClient paymentGatewayClient;
+
+    public CheckoutController(PaymentGatewayClient paymentGatewayClient) {
+        this.paymentGatewayClient = paymentGatewayClient;
+    }
+
+    @PostMapping
+    public ResponseEntity<CheckoutResponse> checkout(
+            @RequestHeader("Idempotency-Key") String idempotencyKey,
+            @Valid @RequestBody CheckoutRequest request
+    ) {
+        return ResponseEntity.ok(paymentGatewayClient.createPayment(idempotencyKey, request));
+    }
+}
