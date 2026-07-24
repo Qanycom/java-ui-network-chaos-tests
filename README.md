@@ -1,7 +1,5 @@
 # Java UI Network Chaos Tests
 
-A Java AQA portfolio project that verifies browser behaviour when a checkout depends on an unstable external payment service.
-
 The repository includes a small Spring Boot interface only as a deterministic system under test. The main value is in the UI automation design: each test controls the upstream service with WireMock, performs real browser actions with Selenide, and validates both what the user sees and what was actually sent over HTTP.
 
 ## What is tested
